@@ -15,6 +15,7 @@ config/description="A fast, original canopy-climbing adventure for standalone VR
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.055, 0.035, 0.12, 1)
+textures/vram_compression/import_etc2_astc=true
 
 [xr]
 
