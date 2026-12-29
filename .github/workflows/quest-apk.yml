@@ -1,0 +1,101 @@
+name: Build Quest APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "quest-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-quest-apk:
+    name: Export standalone Quest APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Monket
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865"
+
+      - name: Download Godot 4.8 and Android export templates
+        run: |
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
+          curl --fail --location --silent --show-error \
+            https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip \
+            --output "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+          curl --fail --location --silent --show-error \
+            https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz \
+            --output "$RUNNER_TEMP/templates.tpz"
+          mkdir -p "$RUNNER_TEMP/templates"
+          unzip -q "$RUNNER_TEMP/templates.tpz" \
+            templates/android_source.zip \
+            templates/android_debug.apk \
+            templates/android_release.apk \
+            -d "$RUNNER_TEMP/templates"
+          cp "$RUNNER_TEMP/templates/templates/android_source.zip" \
+            "$HOME/.local/share/godot/export_templates/4.8.stable/android_source.zip"
+          cp "$RUNNER_TEMP/templates/templates/android_debug.apk" \
+            "$HOME/.local/share/godot/export_templates/4.8.stable/android_debug.apk"
+          cp "$RUNNER_TEMP/templates/templates/android_release.apk" \
+            "$HOME/.local/share/godot/export_templates/4.8.stable/android_release.apk"
+
+      - name: Install OpenXR vendor support
+        run: |
+          curl --fail --location --silent --show-error \
+            https://github.com/GodotVR/godot_openxr_vendors/releases/download/5.2.1-stable/godotopenxrvendorsaddon.zip \
+            --output "$RUNNER_TEMP/openxr-vendors.zip"
+          unzip -q "$RUNNER_TEMP/openxr-vendors.zip" -d "$RUNNER_TEMP/openxr-vendors"
+          mkdir -p quest/addons
+          cp -R "$RUNNER_TEMP/openxr-vendors/asset/addons/godotopenxrvendors" quest/addons/
+
+      - name: Configure Godot Android paths
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+
+      - name: Import project and install Android build template
+        run: |
+          GODOT="$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+          "$GODOT" --headless --editor --path quest --quit
+          "$GODOT" --headless --path quest --install-android-build-template
+
+      - name: Export Quest APK
+        run: |
+          "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" \
+            --headless --path quest --export-debug "Quest" "$RUNNER_TEMP/Monket-Quest.apk"
+          test -s "$RUNNER_TEMP/Monket-Quest.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Monket-Quest
+          path: ${{ runner.temp }}/Monket-Quest.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/quest-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Monket Quest ${{ github.ref_name }}
+          generate_release_notes: true
+          files: ${{ runner.temp }}/Monket-Quest.apk

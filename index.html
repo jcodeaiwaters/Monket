@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071913" />
+    <meta name="description" content="Monket: swing through a living sky-canopy in this original WebXR adventure." />
+    <title>MONKET — Canopy Run</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Monket game"></main>
+    <div id="hud">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span><strong>MONKET</strong><small>CANOPY RUN</small></span>
+      </header>
+      <section class="mission" aria-live="polite">
+        <div class="mission-top"><span>MOONBLOOM RUN</span><span id="timer">00:00</span></div>
+        <h1 id="mission-title">Wake the canopy</h1>
+        <p id="mission-copy">Find the Sunseeds. Reach the Moonbloom nest.</p>
+        <div class="seed-track" id="seed-track" aria-label="Sunseeds collected: zero of six"></div>
+      </section>
+      <div class="status" id="status">READY WHEN YOU ARE</div>
+      <div class="crosshair" aria-hidden="true"><i></i></div>
+      <div class="bottom-row">
+        <p class="controls"><span class="key">WASD</span> steer <span class="dot">·</span> <span class="key">E</span> grab <span class="dot">·</span> <span class="key">SPACE</span> climb / jump <span class="dot">·</span> <span class="key">SHIFT</span> lower</p>
+        <div id="vr-button"></div>
+      </div>
+      <div class="intro" id="intro">
+        <div class="intro-card">
+          <div class="eyebrow"><span class="live-dot"></span> A LITTLE HIGHER, A LITTLE WILDER</div>
+          <h2>Find your<br /><em>own way up.</em></h2>
+          <p>Grip a living vine, pull, then let go. Catch the air, gather six Sunseeds, and wake the Moonbloom.</p>
+          <button id="start-button" type="button">CLIMB IN <span aria-hidden="true">↗</span></button>
+          <div class="intro-foot">VR: squeeze to grab <span>·</span> thumbsticks to steer <span>·</span> or play on desktop</div>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

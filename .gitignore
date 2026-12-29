@@ -1,0 +1,6 @@
+node_modules/
+dist/
+quest/.godot/
+quest/android/
+quest/Monket-Quest.apk
+.DS_Store
