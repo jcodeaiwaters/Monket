@@ -6,7 +6,7 @@ Monket is an original canopy-climbing adventure with a native standalone Quest/O
 
 The Android project is in `quest/`. GitHub Actions exports a debug-signed, arm64 APK for standalone Quest headsets when run manually or when a `quest-v*` tag is pushed. A tagged build is attached to its GitHub Release; a manual run exposes the APK under its workflow run's **Artifacts**.
 
-The APK is intended for sideloading (for example, with Meta Quest Developer Hub). It is not a Play Store-signed release. To build locally, install Godot 4.8, its Android export templates, Java 17, and the Android SDK, then install the [Godot OpenXR Vendors addon](https://github.com/GodotVR/godot_openxr_vendors/releases/tag/5.2.1-stable) into `quest/addons/godotopenxrvendors`. Open `quest/project.godot`, install the Android build template from Godot's Project menu, and export the **Quest** preset.
+The APK is intended for sideloading (for example, with Meta Quest Developer Hub). It is not a Play Store-signed release. To build locally, install Godot 4.8, its Android export templates, Java 17, and the Android SDK. Open `quest/project.godot`, install the Android build template from Godot's Project menu, and export the **Quest** preset.
 
 The Quest version has a desktop preview for development. In VR, point either controller at a glowing vine and squeeze grip to hold it; move your hand to pull, then release to launch. Gather all six Sunseeds and reach the Moonbloom gate. Checkpoints activate as you land on each island.
 

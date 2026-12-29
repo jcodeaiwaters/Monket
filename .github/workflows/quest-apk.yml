@@ -58,15 +58,6 @@ jobs:
           cp "$RUNNER_TEMP/templates/templates/android_release.apk" \
             "$HOME/.local/share/godot/export_templates/4.8.stable/android_release.apk"
 
-      - name: Install OpenXR vendor support
-        run: |
-          curl --fail --location --silent --show-error \
-            https://github.com/GodotVR/godot_openxr_vendors/releases/download/5.2.1-stable/godotopenxrvendorsaddon.zip \
-            --output "$RUNNER_TEMP/openxr-vendors.zip"
-          unzip -q "$RUNNER_TEMP/openxr-vendors.zip" -d "$RUNNER_TEMP/openxr-vendors"
-          mkdir -p quest/addons
-          cp -R "$RUNNER_TEMP/openxr-vendors/asset/addons/godotopenxrvendors" quest/addons/
-
       - name: Configure Godot Android paths
         run: |
           mkdir -p "$HOME/.config/godot"
