@@ -77,16 +77,16 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
-      - name: Import project and install Android build template
+      - name: Import Godot project resources
         run: |
           GODOT="$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
-          "$GODOT" --headless --editor --path quest --quit
-          "$GODOT" --headless --path quest --install-android-build-template
+          "$GODOT" --headless --path quest --import
 
       - name: Export Quest APK
         run: |
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" \
-            --headless --path quest --export-debug "Quest" "$RUNNER_TEMP/Monket-Quest.apk"
+            --headless --path quest --install-android-build-template \
+            --export-debug "Quest" "$RUNNER_TEMP/Monket-Quest.apk"
           test -s "$RUNNER_TEMP/Monket-Quest.apk"
 
       - name: Upload APK artifact
